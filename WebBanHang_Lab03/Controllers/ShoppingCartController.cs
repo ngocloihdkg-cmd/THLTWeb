@@ -22,7 +22,7 @@ namespace WebBanHang_Lab03.Controllers
             _userManager = userManager;
         }
 
-        public async Task<IActionResult> AddToCart(int productId, int quantity)
+        public async Task<IActionResult> AddToCart(int productId, int quantity, string? returnUrl = null)
         {
             var product = await _productRepository.GetByIdAsync(productId);
             if (product == null) return NotFound();
@@ -39,7 +39,12 @@ namespace WebBanHang_Lab03.Controllers
             cart.AddItem(cartItem);
             HttpContext.Session.SetObjectAsJson("Cart", cart);
 
-            return RedirectToAction("Index");
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+            {
+                return LocalRedirect(returnUrl);
+            }
+
+            return RedirectToAction("Index", "Home");
         }
 
         public IActionResult Index()

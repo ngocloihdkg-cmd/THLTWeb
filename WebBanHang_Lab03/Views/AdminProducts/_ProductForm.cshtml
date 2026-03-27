@@ -1,0 +1,68 @@
+@model WebBanHang_Lab03.Models.AdminProductFormViewModel
+@{
+    var isEdit = Model.Id > 0;
+}
+
+<section class="admin-form-page">
+    <div class="admin-form-card">
+        <span class="section-kicker">Quản trị sản phẩm</span>
+        <h1>@(isEdit ? "Cập nhật sản phẩm" : "Thêm sản phẩm mới")</h1>
+        <p>Điền thông tin cơ bản để sản phẩm hiển thị trên cửa hàng và chọn ảnh minh họa phù hợp.</p>
+
+        <form asp-action="@(isEdit ? "Edit" : "Create")" method="post" enctype="multipart/form-data" class="admin-product-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+            <input asp-for="Id" type="hidden" />
+            <input asp-for="ExistingImageUrl" type="hidden" />
+
+            <div class="form-floating auth-field">
+                <input asp-for="Name" class="form-control" placeholder="Tên sản phẩm" />
+                <label asp-for="Name">Tên sản phẩm</label>
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+
+            <div class="form-floating auth-field">
+                <input asp-for="Price" class="form-control" placeholder="Giá bán" />
+                <label asp-for="Price">Giá bán</label>
+                <span asp-validation-for="Price" class="text-danger small"></span>
+            </div>
+
+            <div class="auth-field">
+                <label asp-for="CategoryId" class="form-label">Danh mục</label>
+                <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select"></select>
+                <span asp-validation-for="CategoryId" class="text-danger small"></span>
+            </div>
+
+            <div class="form-floating auth-field">
+                <input asp-for="ImageUrl" class="form-control" placeholder="Link ảnh" />
+                <label asp-for="ImageUrl">Link ảnh</label>
+                <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+            </div>
+
+            <div class="auth-field">
+                <label asp-for="ImageFile" class="form-label">Tải ảnh từ máy</label>
+                <input asp-for="ImageFile" class="form-control" accept="image/*" />
+                <span asp-validation-for="ImageFile" class="text-danger small"></span>
+                <div class="form-text">Bạn có thể nhập link ảnh hoặc tải ảnh trực tiếp từ máy tính. Nếu tải ảnh mới, ảnh này sẽ được ưu tiên.</div>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.ExistingImageUrl))
+            {
+                <div class="admin-image-preview">
+                    <span class="admin-image-preview-label">Ảnh hiện tại</span>
+                    <img src="@Model.ExistingImageUrl" alt="@Model.Name" />
+                </div>
+            }
+
+            <div class="auth-field">
+                <label asp-for="Description" class="form-label">Mô tả</label>
+                <textarea asp-for="Description" class="form-control admin-textarea" rows="5"></textarea>
+                <span asp-validation-for="Description" class="text-danger small"></span>
+            </div>
+
+            <div class="admin-form-actions">
+                <button type="submit" class="btn btn-dark">Lưu sản phẩm</button>
+                <a asp-action="Index" class="btn btn-outline-dark">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</section>

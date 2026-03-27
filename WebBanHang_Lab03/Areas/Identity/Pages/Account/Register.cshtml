@@ -1,0 +1,71 @@
+@page
+@model WebBanHang_Lab03.Areas.Identity.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<section class="auth-page-shell">
+    <div class="auth-showcase auth-showcase-register">
+        <span class="section-kicker">Create Account</span>
+        <h1>Tham gia Dong Ho Bookstore de luu gio hang va bat dau mua sam thuan tien hon</h1>
+        <p>Tao tai khoan chi trong it phut de theo doi don hang, cap nhat thong tin ca nhan va quay lai doc sach bat cu luc nao.</p>
+
+        <div class="auth-metric-grid">
+            <div class="auth-metric-card">
+                <strong>8+</strong>
+                <span>Tua sach demo dang co san</span>
+            </div>
+            <div class="auth-metric-card">
+                <strong>Fast</strong>
+                <span>Dang ky xong co the mua ngay</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-card">
+        <div class="auth-card-header">
+            <span class="section-kicker">New Member</span>
+            <h2>Create your account</h2>
+            <p>Dien thong tin ben duoi de bat dau.</p>
+        </div>
+
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="auth-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger small" role="alert"></div>
+
+            <div class="form-floating auth-field">
+                <input asp-for="Input.FullName" class="form-control" autocomplete="name" aria-required="true" placeholder="Nguyen Van A" />
+                <label asp-for="Input.FullName">Full Name</label>
+                <span asp-validation-for="Input.FullName" class="text-danger small"></span>
+            </div>
+
+            <div class="form-floating auth-field">
+                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                <label asp-for="Input.Email">Email</label>
+                <span asp-validation-for="Input.Email" class="text-danger small"></span>
+            </div>
+
+            <div class="form-floating auth-field">
+                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                <label asp-for="Input.Password">Password</label>
+                <span asp-validation-for="Input.Password" class="text-danger small"></span>
+            </div>
+
+            <div class="form-floating auth-field">
+                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                <label asp-for="Input.ConfirmPassword">Confirm Password</label>
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+            </div>
+
+            <button id="registerSubmit" type="submit" class="btn btn-dark auth-submit">Create Account</button>
+        </form>
+
+        <div class="auth-footer-note">
+            Da co tai khoan?
+            <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Dang nhap ngay</a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

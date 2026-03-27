@@ -1,0 +1,65 @@
+@model IEnumerable<WebBanHang_Lab03.Models.Product>
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+
+    string GetCategoryLabel(int categoryId) => categoryId switch
+    {
+        1 => "Sách thiếu nhi",
+        2 => "Văn học",
+        3 => "Kỹ năng - học tập",
+        4 => "Dụng cụ học tập",
+        _ => "Khác"
+    };
+}
+
+<section class="admin-page">
+    <div class="admin-header">
+        <div>
+            <span class="section-kicker">Quản trị</span>
+            <h1>Quản lý sản phẩm</h1>
+            <p>Thêm, sửa hoặc xóa sản phẩm trực tiếp bằng tài khoản quản trị.</p>
+        </div>
+        <a class="btn btn-dark admin-add-button" asp-action="Create">
+            <i class="bi bi-plus-circle me-2"></i>Thêm sản phẩm
+        </a>
+    </div>
+
+    @if (TempData["AdminMessage"] is string message)
+    {
+        <div class="alert alert-success admin-alert" role="alert">@message</div>
+    }
+
+    <div class="admin-table-card">
+        <div class="table-responsive">
+            <table class="table admin-table align-middle">
+                <thead>
+                    <tr>
+                        <th>Tên sản phẩm</th>
+                        <th>Danh mục</th>
+                        <th>Giá</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="admin-product-name">
+                                    <strong>@item.Name</strong>
+                                    <span>@item.Description</span>
+                                </div>
+                            </td>
+                            <td><span class="admin-category-chip">@GetCategoryLabel(item.CategoryId)</span></td>
+                            <td>@item.Price.ToString("#,##0") VNĐ</td>
+                            <td class="text-end">
+                                <a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@item.Id">Sửa</a>
+                                <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id">Xóa</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

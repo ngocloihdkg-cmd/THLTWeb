@@ -1,0 +1,66 @@
+@page
+@model WebBanHang_Lab03.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="auth-page-shell">
+    <div class="auth-showcase">
+        <span class="section-kicker">Welcome Back</span>
+        <h1>Dang nhap de tiep tuc mua sach va theo doi don hang cua ban</h1>
+        <p>Truy cap gio hang, tien hanh thanh toan nhanh hon va quan ly thong tin tai khoan trong cung mot noi.</p>
+
+        <div class="auth-feature-list">
+            <div class="auth-feature-card">
+                <i class="bi bi-book-half"></i>
+                <strong>Bo suu tap da dang</strong>
+                <span>Kham pha sach thieu nhi, van hoc va ky nang trong mot giao dien gon gang.</span>
+            </div>
+            <div class="auth-feature-card">
+                <i class="bi bi-bag-check"></i>
+                <strong>Mua hang lien mach</strong>
+                <span>Dang nhap de luu gio hang va chuyen sang checkout mot cach muot ma.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-card">
+        <div class="auth-card-header">
+            <span class="section-kicker">Account Login</span>
+            <h2>Sign in to Dong Ho Bookstore</h2>
+            <p>Nhap thong tin tai khoan de tiep tuc.</p>
+        </div>
+
+        <form id="account" method="post" class="auth-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger small" role="alert"></div>
+
+            <div class="form-floating auth-field">
+                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                <label asp-for="Input.Email">Email</label>
+                <span asp-validation-for="Input.Email" class="text-danger small"></span>
+            </div>
+
+            <div class="form-floating auth-field">
+                <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
+                <label asp-for="Input.Password">Password</label>
+                <span asp-validation-for="Input.Password" class="text-danger small"></span>
+            </div>
+
+            <div class="auth-check">
+                <input class="form-check-input" asp-for="Input.RememberMe" />
+                <label class="form-check-label" asp-for="Input.RememberMe">Remember me</label>
+            </div>
+
+            <button id="login-submit" type="submit" class="btn btn-dark auth-submit">Login</button>
+        </form>
+
+        <div class="auth-footer-note">
+            Chua co tai khoan?
+            <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Tao tai khoan moi</a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
